@@ -1,0 +1,5 @@
+exception_id,record_id,override,retain_until,reason
+EX-001,LFF-000035,,2029-12-31,Fictional business need: retain for open audit cycle
+EX-002,LFF-000179,10y after created,,Fictional approved extension
+EX-003,LFF-000226,,2029-12-31,Fictional business need: retain for open audit cycle
+EX-004,LFF-000032,10y after created,,Fictional approved extension

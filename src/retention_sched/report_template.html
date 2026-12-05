@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+/* Layout: a painted warm room as the backdrop, one frosted stage over it, pill bar on top, pill dock of views at the bottom.
+   Swap one room object for something from the subject (the football page put a TV showing a field on the wall). */
+:root {
+  --wall: #cdb9a3; --wall-2: #e9ddcf; --wood: #6b4a33; --wood-2: #8a6447; --floor: #b89a80; --glow: #fff6e6; --leaf: #6f7f52; --sofa-1: #4a3a30; --sofa-2: #2c221c;
+  --ink: #2a2019; --ink-2: rgba(42, 32, 25, .62); --ink-3: rgba(42, 32, 25, .38);
+  --glass: rgba(255, 250, 244, .20); --glass-edge: rgba(255, 255, 255, .55); --card: rgba(255, 252, 248, .52); --card-hi: rgba(255, 255, 255, .78); --solidcard: rgba(255, 252, 248, .82);
+  --shadow: rgba(70, 40, 20, .22);
+  --me: #e2583a; --good: #1f9a72; --good-bg: rgba(31, 154, 114, .14); --bad: #c8452c; --bad-bg: rgba(226, 88, 58, .14); --warn: #a8670f; --warn-bg: rgba(200, 130, 20, .15);
+  --solid: #2a2019; --solid-fg: #fbf5ee; --orb-hi: #fff; --orb-lo: #3f6532;
+  --f-ui: "Onest", "Segoe UI", system-ui, sans-serif; --f-num: "Geist Mono", ui-monospace, "Cascadia Mono", monospace;
+  --r-lg: 28px; --r-md: 18px; --r-pill: 999px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .66); --ink-3: rgba(246, 236, 226, .38);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .88);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --wall: #2a1f19; --wall-2: #3b2c22; --wood: #1d140e; --wood-2: #33241a; --floor: #241a14; --glow: #ffb867; --leaf: #2f3a24;
+  --ink: #f6ece2; --ink-2: rgba(246, 236, 226, .66); --ink-3: rgba(246, 236, 226, .38);
+  --glass: rgba(34, 24, 18, .32); --glass-edge: rgba(255, 255, 255, .14); --card: rgba(48, 36, 28, .55); --card-hi: rgba(70, 54, 42, .75); --solidcard: rgba(40, 30, 23, .88);
+  --shadow: rgba(0, 0, 0, .45); --me: #ff7a55; --good: #4fd1a1; --good-bg: rgba(79, 209, 161, .14); --bad: #ff8a6a; --bad-bg: rgba(255, 122, 85, .16); --warn: #f0b45a; --warn-bg: rgba(240, 180, 90, .15);
+  --solid: #f6ece2; --solid-fg: #2a2019; color-scheme: dark }
+
+* { box-sizing: border-box }
+html, body { min-height: 100% }
+body { background: var(--wall); color: var(--ink); font-family: var(--f-ui); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; letter-spacing: -.02em }
+
+.room { position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  background: radial-gradient(60% 50% at 78% 18%, var(--glow), transparent 70%), linear-gradient(180deg, var(--wall-2) 0%, var(--wall) 62%, var(--floor) 62.2%, var(--floor) 100%) }
+.room i { position: absolute; display: block }
+.room .panel { left: 0; top: 0; width: 13%; height: 70%; background: repeating-linear-gradient(90deg, var(--wood) 0 18px, var(--wood-2) 18px 22px) }
+.room .shelf { right: 6%; top: 8%; width: 30%; height: 46%; border-radius: 6px; background: linear-gradient(180deg, var(--wood-2), var(--wood)); box-shadow: inset 0 -14px 0 rgba(0,0,0,.18) }
+.room .window { right: 9%; top: 11%; width: 24%; height: 34%; border-radius: 4px; background: linear-gradient(160deg, var(--glow), var(--wall-2)); opacity: .9 }
+.room .sofa { left: -4%; bottom: 8%; width: 34%; height: 22%; border-radius: 40px 40px 12px 12px; background: linear-gradient(180deg, var(--sofa-1), var(--sofa-2)) }
+.room .lamp { left: 26%; top: 18%; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%) }
+.room .plant { right: 2%; bottom: 14%; width: 120px; height: 240px; border-radius: 60px 60px 20px 20px; background: radial-gradient(ellipse at 50% 30%, var(--leaf), transparent 70%) }
+.room .table { left: 40%; bottom: 4%; width: 26%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, var(--wood-2), var(--wood) 70%, transparent 72%) }
+
+.glass { background: var(--glass); -webkit-backdrop-filter: blur(26px) saturate(150%); backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid var(--glass-edge); box-shadow: inset 0 1px 0 var(--glass-edge), 0 24px 60px -20px var(--shadow) }
+.card { background: var(--card); border: 1px solid var(--glass-edge); border-radius: var(--r-md); box-shadow: inset 0 1px 0 var(--glass-edge);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s }
+.card.lift:hover { transform: translateY(-4px); background: var(--card-hi) }
+.card.solid-read { background: var(--solidcard) }
+
+.app { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+  padding-block: 18px 110px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+
+.bar { display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: var(--r-pill) }
+.who { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px; white-space: nowrap }
+.who b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--solid); color: var(--solid-fg); font-size: 11px; letter-spacing: .04em }
+.mid { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; max-width: 440px; margin: 0 auto; padding: 7px 14px; border-radius: var(--r-pill); background: var(--card); font-size: 13px; color: var(--ink-2); overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.mid .orb { flex: none; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--orb-hi), var(--me) 55%, var(--orb-lo)) }
+.chip { font-size: 12px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--card); white-space: nowrap; color: var(--ink-2) }
+
+.stage { border-radius: var(--r-lg); padding: clamp(18px, 3vw, 30px); min-height: 60vh }
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px }
+h1 { margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; letter-spacing: -.025em; text-wrap: balance }
+.sub { margin: 4px 0 0; color: var(--ink-2); max-width: 66ch }
+.tag { font-family: var(--f-num); font-size: 11px; padding: 7px 12px; border-radius: var(--r-pill); background: var(--solid); color: var(--solid-fg); white-space: nowrap }
+
+.view { animation: unfrost .45s cubic-bezier(.2,.8,.2,1) both; display: flex; flex-direction: column; gap: 14px }
+@keyframes unfrost { from { filter: blur(14px); opacity: .25; transform: scale(.985) } to { filter: none; opacity: 1; transform: none } }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.tile { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.tile .lbl { font-size: 12px; color: var(--ink-2); display: flex; align-items: center; gap: 6px }
+.tile .big { font-size: 30px; font-weight: 500 }
+.tile .big small { font-size: 16px; opacity: .5 }
+.tile.solid { background: var(--solid); color: var(--solid-fg); border-color: transparent }
+.tile.solid .lbl, .tile.solid .note { color: inherit; opacity: .75 }
+.note { font-size: 12px; color: var(--ink-2) }
+.pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: var(--r-pill); width: fit-content; white-space: nowrap }
+.pill.good { background: var(--good-bg); color: var(--good) }
+.pill.bad { background: var(--bad-bg); color: var(--bad) }
+.pill.warn { background: var(--warn-bg); color: var(--warn) }
+.pill.flat { background: var(--card); color: var(--ink-2) }
+
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px }
+.panel-card { padding: 18px 20px; min-width: 0 }
+.panel-card h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+.panel-card p { margin: 0 0 10px; max-width: 68ch }
+.panel-card p:last-child { margin-bottom: 0 }
+.row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 14px }
+.row-head h2 { margin: 0 }
+.legend { display: flex; gap: 14px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap }
+.legend span { display: inline-flex; align-items: center; gap: 6px }
+.legend .sw { width: 14px; height: 8px; border-radius: 3px; background: var(--c) }
+.legend .tk { width: 2px; height: 12px; border-radius: 1px; background: var(--ink) }
+
+/* Field chart: bar = model, tick = always-guess baseline */
+.fc { display: grid; grid-template-columns: minmax(130px, 220px) minmax(0, 1fr) auto; column-gap: 14px; row-gap: 4px; align-items: center }
+.fc .row { display: contents }
+.fc .name { font-size: 13px; padding: 4px 0; min-width: 0 }
+.fc .name small { display: block; font-size: 11px; color: var(--ink-3) }
+.fc .row:hover .name, .fc .row:focus-visible .name { color: var(--me) }
+.fc .row:focus-visible { outline: none }
+.ftrack { position: relative; height: 26px; border-radius: 6px }
+.fc .row:hover .ftrack, .fc .row:focus-visible .ftrack { background: var(--card) }
+.ftrack::before { content: ""; position: absolute; inset: 11px 0 auto; height: 4px; background: var(--ink-3); opacity: .25; border-radius: 4px }
+.ftrack .fill { position: absolute; left: 0; top: 7px; height: 12px; border-radius: 0 4px 4px 0; background: var(--c) }
+.ftrack .base { position: absolute; top: 2px; width: 3px; height: 22px; margin-left: -1.5px; border-radius: 2px; background: var(--ink); box-shadow: 0 0 0 2px var(--card-hi) }
+.fc .val { font-size: 12px; white-space: nowrap; text-align: right }
+.axis { position: relative; height: 16px; font-size: 10.5px; color: var(--ink-3); margin-top: 4px }
+.axis span { position: absolute; transform: translateX(-50%) }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px }
+th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 12px; padding: 0 10px 10px; white-space: nowrap }
+th .i { margin-left: 4px; vertical-align: -2px }
+td { padding: 10px 10px; border-top: 1px solid var(--glass-edge); vertical-align: top }
+tbody tr:hover td { background: var(--card) }
+td.n, th.n { text-align: right; white-space: nowrap }
+tr.total td { font-weight: 600 }
+.scroll { overflow-x: auto }
+.scroll table { min-width: 400px }
+
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 70ch }
+.qs { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: s }
+.flow div { padding: 12px 14px; font-size: 12.5px; line-height: 1.45 }
+.flow b { display: block; font-size: 13px; margin-bottom: 2px }
+.flow div::before { counter-increment: s; content: counter(s); font-family: var(--f-num); font-size: 11px; color: var(--me); display: block; margin-bottom: 4px }
+pre { margin: 0; font: 12px/1.55 var(--f-num); overflow-x: auto; white-space: pre }
+.hint { font-size: 11.5px; color: var(--ink-3); margin-top: 12px }
+
+/* Hover details */
+[data-tip], [data-f] { cursor: help }
+.i { flex: none; display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; font-size: 10px; font-weight: 700; line-height: 1;
+  border: 1px solid currentColor; opacity: .7; font-family: var(--f-ui) }
+.i:hover, .i:focus-visible { opacity: 1 }
+.tip { position: fixed; z-index: 30; left: 0; top: 0; max-width: min(300px, calc(100vw - 24px)); padding: 11px 13px; border-radius: 14px;
+  background: var(--solid); color: var(--solid-fg); font-size: 12.5px; line-height: 1.5; box-shadow: 0 14px 34px -10px var(--shadow);
+  pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s }
+.tip.on { opacity: 1; transform: none }
+.tip b { font-weight: 600 }
+.tip .t { display: block; font-weight: 600; margin-bottom: 3px }
+.tip .r { display: flex; justify-content: space-between; gap: 14px }
+.tip .v { font-family: var(--f-num); font-variant-numeric: tabular-nums }
+.tip hr { border: 0; border-top: 1px solid currentColor; opacity: .2; margin: 7px 0 }
+
+.dock { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; gap: 4px; padding: 6px; border-radius: var(--r-pill); max-width: calc(100vw - 24px); overflow-x: auto }
+.dock button { font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-2); background: transparent; border: 0; padding: 9px 15px; border-radius: var(--r-pill); cursor: pointer; transition: background .2s, color .2s; white-space: nowrap }
+.dock button:hover { color: var(--ink) }
+.dock button[aria-current="page"] { background: var(--card-hi); color: var(--ink); box-shadow: 0 4px 14px -6px var(--shadow) }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--me); outline-offset: 2px }
+
+@media (prefers-reduced-motion: reduce) { .view { animation: none } .card, .tip { transition: none } .card.lift:hover { transform: none } }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)) } .bar .chip { display: none } }
+@media (max-width: 520px) {
+  .who span { display: none }
+  .fc { grid-template-columns: minmax(0, 1fr) auto }
+  .fc .name { grid-column: 1 / -1; margin-top: 6px }
+  .tile .big { font-size: 24px }
+  .dock button { padding: 9px 11px; font-size: 12.5px }
+}
+/* retention-sched additions: a filing cabinet and archive boxes replace the plant */
+.room .cabinet { right: 3%; bottom: 10%; width: 150px; height: 230px; border-radius: 6px;
+  background: repeating-linear-gradient(180deg, var(--wood-2) 0 70px, var(--wood) 70px 76px); box-shadow: inset 0 0 0 6px rgba(0,0,0,.12) }
+.room .boxes { right: 10%; top: 49%; width: 22%; height: 7%; background: repeating-linear-gradient(90deg, #b48a5e 0 22%, transparent 22% 26%); opacity: .85; border-radius: 3px }
+.foot { margin: 0 auto; max-width: 80ch; text-align: center; font-size: 12px; color: var(--ink-2); padding: 6px 14px; border-radius: var(--r-pill); background: var(--card) }
+.stack { display: flex; height: 22px; border-radius: 8px; overflow: hidden; gap: 2px; margin: 6px 0 12px }
+.stack i { display: block; background: var(--c); min-width: 3px }
+.legend b { font-weight: 600; color: var(--ink) }
+.mono, code { font-family: var(--f-num); font-size: 12px }
+code { background: var(--card); padding: 1px 6px; border-radius: 6px }
+small.muted, td small { color: var(--ink-2); font-weight: 400 }
+.sign { display: inline-block; width: 120px; border-bottom: 1px solid var(--ink-3); height: 14px }
+.scroll.tall { max-height: 420px; overflow-y: auto }
+.hgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 13px; margin: 6px 0 10px }
+.kv span { color: var(--ink-2) }
+.kv b { font-weight: 500; text-align: right }
+.cols { display: flex; align-items: stretch; gap: 6px; margin: 8px 0 10px }
+.col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: help; border-radius: 6px }
+.col:hover, .col:focus-visible { background: var(--card) }
+.col .bars { flex: 1; width: 70%; display: flex; flex-direction: column-reverse; justify-content: flex-start; border-bottom: 1px solid var(--ink-3) }
+.col .bars i { display: block; background: var(--c); border-radius: 2px }
+.col span { font-size: 10.5px; color: var(--ink-3) }
+th, td { word-break: normal }
+.grid2 { align-items: start }
+@media (max-width: 520px) { .col span { font-size: 9px } .sign { width: 60px } }
+</style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><i class="panel"></i><i class="shelf"></i><i class="window"></i><i class="lamp"></i><i class="sofa"></i><i class="cabinet"></i><i class="boxes"></i><i class="table"></i></div>
+
+<div class="app">
+  <header class="bar glass">
+    <div class="who" data-tip="who" tabindex="0"><b>RS</b><span>retention-sched</span></div>
+    <div class="mid"><span class="orb" aria-hidden="true"></span><span id="midline">Records retention run</span></div>
+    <span class="chip" data-tip="data" tabindex="0" id="chip">as of</span>
+  </header>
+  <main class="stage glass" id="stage"></main>
+  <p class="foot" id="foot"></p>
+</div>
+
+<nav class="dock glass" aria-label="Views">
+  <button type="button" data-view="overview">Overview</button>
+  <button type="button" data-view="disposition">Disposition</button>
+  <button type="button" data-view="holds">Holds</button>
+  <button type="button" data-view="forecast">Forecast</button>
+  <button type="button" data-view="issues">Issues</button>
+</nav>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const TIPS = {
+  who: `<span class="t">retention-sched</span>Records retention schedule engine. It lists what is due; people decide and act.`,
+  data: `<span class="t">Inputs</span>User-supplied schedule, inventory, holds and exceptions. Synthetic demo data when generated.`,
+  eligible: `<span class="t">Eligible</span>Retention has run out on or before the as-of date and no active hold covers the record.`,
+  on_hold: `<span class="t">On hold</span>An active legal hold covers the record. Disposal is suspended whatever its retention says.`,
+  retained: `<span class="t">Retained</span>The retention period is still running.`,
+  event_pending: `<span class="t">Event pending</span>The trigger event (for example contract end) has no date yet, so the clock has not started.`,
+  permanent: `<span class="t">Permanent</span>The series is kept permanently.`,
+  no_rule: `<span class="t">No rule</span>The governing series has no usable retention period. Fix the schedule.`,
+  unmapped: `<span class="t">Unmapped</span>The record names no series the schedule knows.`,
+  held: `<span class="t">Held</span>Records whose retention ends that month but sit under an active hold. They stay put until release.`,
+  would: `<span class="t">Would be eligible</span>Covered records that would be eligible today if the hold were released.`,
+  chain: `<span class="t">Hash-chained log</span>dispose appends one row per record; each row hashes the previous row's hash. verify-log finds edits, deletions and reordering.`
+};
+const COLORS = {eligible: "var(--me)", on_hold: "var(--warn)", retained: "var(--good)", event_pending: "var(--ink-3)",
+  permanent: "var(--solid)", no_rule: "var(--bad)", unmapped: "var(--bad)"};
+const LABEL = {eligible: "Eligible", on_hold: "On hold", retained: "Retained", event_pending: "Event pending",
+  permanent: "Permanent", no_rule: "No rule", unmapped: "Unmapped"};
+const stage = document.getElementById("stage"), tip = document.getElementById("tip");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const info = key => `<span class="i" data-tip="${key}" tabindex="0" aria-label="What does this mean?">?</span>`;
+const fmt = n => Number(n).toLocaleString("en-US");
+document.getElementById("midline").textContent = D.schedule;
+document.getElementById("chip").textContent = "as of " + D.as_of;
+document.getElementById("foot").textContent = D.disclaimer;
+document.title = "Retention run " + D.as_of;
+
+function statusBar() {
+  const tot = Math.max(1, D.total);
+  return `<div class="stack" role="img" aria-label="Records by status">${Object.entries(D.counts).filter(([, v]) => v)
+    .map(([k, v]) => `<i data-tip="${k}" tabindex="0" style="width:${(100 * v / tot).toFixed(2)}%;--c:${COLORS[k]}"></i>`).join("")}</div>
+    <div class="legend">${Object.entries(D.counts).map(([k, v]) => `<span data-tip="${k}" tabindex="0"><i class="sw" style="--c:${COLORS[k]}"></i>${LABEL[k]} <b class="num">${fmt(v)}</b></span>`).join("")}</div>`;
+}
+
+function overview() {
+  const c = D.counts, a = D.actions, L = D.issue_levels;
+  return `<div class="head"><div><h1>What can be disposed of on ${esc(D.as_of)}</h1>
+    <p class="sub">${fmt(D.total)} records checked against ${D.series.length} schedule series and ${D.holds.length} legal holds. Lists only: nothing is deleted by this tool.</p></div><span class="tag">${esc(D.settings.cutoff)} cutoff</span></div>
+  <div class="tiles">
+    <div class="card lift tile solid"><span class="lbl">Eligible now ${info("eligible")}</span><span class="big num">${fmt(c.eligible)}</span><span class="note">destroy ${fmt(a.destroy)} / transfer ${fmt(a.transfer)} / review ${fmt(a.review)}</span></div>
+    <div class="card lift tile"><span class="lbl">On legal hold ${info("on_hold")}</span><span class="big num">${fmt(c.on_hold)}</span><span class="pill warn">${D.holds.filter(h => h.active).length} active holds</span></div>
+    <div class="card lift tile"><span class="lbl">Clock not started ${info("event_pending")}</span><span class="big num">${fmt(c.event_pending)}</span><span class="pill flat">trigger event missing</span></div>
+    <div class="card lift tile"><span class="lbl">Schedule problems</span><span class="big num">${fmt(L.error)}</span><span class="pill ${L.error ? "bad" : "good"}">${L.error ? "errors to fix" : "clean"}</span></div>
+  </div>
+  <section class="card panel-card"><div class="row-head"><h2>Every record, by status</h2></div>${statusBar()}
+    <p class="hint">Hover or tap a segment for what the status means.</p></section>
+  <div class="grid2">
+    <section class="card panel-card"><h2>Next 6 months ${info("held")}</h2>${columns(D.forecast.slice(0, 6), 150)}</section>
+    <section class="card panel-card solid-read"><h2>Series</h2><div class="scroll"><table><thead><tr><th>Series</th><th>Retention</th><th>Action</th></tr></thead>
+      <tbody>${D.series.map(s => `<tr><td><b>${esc(s.id)}</b><br><small>${esc(s.title)}</small></td><td class="mono">${s.ok ? esc(s.retention) : `<span class="pill bad">${esc(s.retention || "missing")}</span>`}</td><td>${esc(s.disposition)}</td></tr>`).join("")}</tbody></table></div></section>
+  </div>`;
+}
+
+function disposition() {
+  const rows = D.groups;
+  return `<div class="head"><div><h1>Disposition run</h1><p class="sub">Eligible records grouped by owner and system, ready for sign-off. Run <code>retention-sched dispose --approve-by NAME</code> to write the hash-chained log ${info("chain")}.</p></div><span class="tag">${fmt(D.eligible_total)} records</span></div>
+  <section class="card panel-card solid-read"><h2>By owner and system</h2><div class="scroll"><table><thead><tr><th>Owner</th><th>System</th><th class="n">Destroy</th><th class="n">Transfer</th><th class="n">Review</th><th class="n">Total</th><th>Sign-off</th></tr></thead>
+    <tbody>${rows.length ? rows.map(g => `<tr><td>${esc(g.owner)}</td><td>${esc(g.system)}</td><td class="n num">${g.destroy || 0}</td><td class="n num">${g.transfer || 0}</td><td class="n num">${g.review || 0}</td><td class="n num"><b>${g.total}</b></td><td><span class="sign"></span></td></tr>`).join("") : `<tr><td colspan="7">Nothing is eligible on this date.</td></tr>`}</tbody></table></div></section>
+  <section class="card panel-card solid-read"><h2>Eligible records <small class="muted">(first ${D.eligible_sample.length} of ${fmt(D.eligible_total)})</small></h2><div class="scroll tall"><table><thead><tr><th>Record</th><th>Series</th><th>Action</th><th>Eligible on</th><th>Owner</th><th>System</th></tr></thead>
+    <tbody>${D.eligible_sample.map(r => `<tr><td class="mono">${esc(r.record_id)}</td><td>${esc(r.series_id)}</td><td>${esc(r.action)}</td><td class="num">${esc(r.eligible_on)}</td><td>${esc(r.owner)}</td><td>${esc(r.system)}</td></tr>`).join("")}</tbody></table></div></section>`;
+}
+
+function holds() {
+  return `<div class="head"><div><h1>Legal holds</h1><p class="sub">A matching active hold suspends disposal for a record whatever its retention says. Releasing the hold puts the record back on its normal schedule.</p></div></div>
+  <div class="hgrid">${D.holds.map(h => `<section class="card lift panel-card"><div class="row-head"><h2>${esc(h.id)}</h2><span class="pill ${h.active ? "warn" : "flat"}">${h.active ? "active" : "not active"}</span></div>
+    <p>${esc(h.title)}</p><p class="note">${esc(h.scope || "no scope")}</p>
+    <div class="kv"><span>Start</span><b class="num">${esc(h.start || "none")}</b><span>Release</span><b class="num">${esc(h.release || "open")}</b>
+    <span>Records covered</span><b class="num">${fmt(h.records)}</b><span>Would be eligible ${info("would")}</span><b class="num">${fmt(h.would_be_eligible)}</b></div>
+    ${h.sample.length ? `<p class="note mono">${h.sample.map(esc).join(", ")}${h.records > h.sample.length ? ", ..." : ""}</p>` : ""}</section>`).join("") || "<p>No holds supplied.</p>"}</div>`;
+}
+
+function columns(rows, height) {
+  const max = Math.max(1, ...rows.map(r => +r.total + +r.held));
+  return `<div class="cols" style="height:${height}px">${rows.map(r => {
+    const seg = k => `<i style="height:${(100 * r[k] / max).toFixed(2)}%;--c:${k === "destroy" ? "var(--me)" : k === "transfer" ? "var(--good)" : k === "review" ? "var(--solid)" : "var(--warn)"}"></i>`;
+    return `<div class="col" tabindex="0" data-tipraw="${esc(`<span class='t'>${r.month}</span><div class='r'><span>Destroy</span><span class='v'>${r.destroy}</span></div><div class='r'><span>Transfer</span><span class='v'>${r.transfer}</span></div><div class='r'><span>Review</span><span class='v'>${r.review}</span></div><hr><div class='r'><span>Held</span><span class='v'>${r.held}</span></div>`)}">
+      <div class="bars">${seg("held")}${seg("review")}${seg("transfer")}${seg("destroy")}</div><span class="num">${r.month.slice(2)}</span></div>`;
+  }).join("")}</div>
+  <div class="legend"><span><i class="sw" style="--c:var(--me)"></i>Destroy</span><span><i class="sw" style="--c:var(--good)"></i>Transfer</span><span><i class="sw" style="--c:var(--solid)"></i>Review</span><span><i class="sw" style="--c:var(--warn)"></i>Held</span></div>`;
+}
+
+function forecast() {
+  const s = D.forecast_summary, tot = D.forecast.reduce((a, r) => a + +r.total, 0);
+  return `<div class="head"><div><h1>Forecast</h1><p class="sub">How many records reach the end of retention each month, from the as-of month on. Records already eligible are the backlog.</p></div><span class="tag">${D.forecast.length} months</span></div>
+  <div class="tiles">
+    <div class="card lift tile solid"><span class="lbl">Backlog today</span><span class="big num">${fmt(s.eligible_now)}</span><span class="note">eligible on ${esc(D.as_of)}</span></div>
+    <div class="card lift tile"><span class="lbl">Coming due</span><span class="big num">${fmt(tot)}</span><span class="pill flat">next ${D.forecast.length} months</span></div>
+    <div class="card lift tile"><span class="lbl">Held at backlog ${info("held")}</span><span class="big num">${fmt(s.held_now)}</span><span class="pill warn">waiting on release</span></div>
+    <div class="card lift tile"><span class="lbl">Busiest month</span><span class="big num">${esc((D.forecast.slice().sort((a, b) => b.total - a.total)[0] || {month: "-"}).month)}</span><span class="pill flat">plan staff time</span></div>
+  </div>
+  <section class="card panel-card">${columns(D.forecast, 220)}<p class="hint">Hover or tap a month for the split.</p></section>`;
+}
+
+function issues() {
+  const order = {error: 0, warning: 1, info: 2};
+  const rows = D.issues.slice().sort((a, b) => order[a.level] - order[b.level]).slice(0, 300);
+  return `<div class="head"><div><h1>Schedule and data issues</h1><p class="sub">Lint of the schedule, holds and inventory, plus conflicts found while evaluating (records in two series, unknown series, missing rules).</p></div>
+    <span class="tag">${D.issue_levels.error} errors / ${D.issue_levels.warning} warnings / ${D.issue_levels.info} notes</span></div>
+  <section class="card panel-card solid-read"><div class="scroll tall"><table><thead><tr><th>Level</th><th>Code</th><th>Subject</th><th>Message</th></tr></thead>
+  <tbody>${rows.map(i => `<tr><td><span class="pill ${i.level === "error" ? "bad" : i.level === "warning" ? "warn" : "flat"}">${esc(i.level)}</span></td><td class="mono">${esc(i.code)}</td><td>${esc(i.subject)}</td><td>${esc(i.message)}</td></tr>`).join("")}</tbody></table></div>
+  ${D.issues.length > rows.length ? `<p class="hint">Showing ${rows.length} of ${D.issues.length}; the full list is in issues.csv.</p>` : ""}</section>`;
+}
+
+const SEL = "[data-tip],[data-tipraw]";
+let tipFor = null;
+function tipHTML(el) { return el.dataset.tip ? (TIPS[el.dataset.tip] || "") : (el.dataset.tipraw || "") }
+function showTip(el) {
+  const h = tipHTML(el);
+  if (!h) return hideTip();
+  tipFor = el; tip.innerHTML = h; tip.classList.add("on");
+  const r = el.getBoundingClientRect(), t = tip.getBoundingClientRect(), pad = 12;
+  const left = Math.max(pad, Math.min(r.left + r.width / 2 - t.width / 2, innerWidth - t.width - pad));
+  let top = r.top - t.height - 10;
+  if (top < pad) top = Math.min(r.bottom + 10, innerHeight - t.height - pad);
+  tip.style.left = left + "px"; tip.style.top = Math.max(pad, top) + "px";
+}
+function hideTip() { tipFor = null; tip.classList.remove("on") }
+document.addEventListener("pointerover", e => {
+  if (e.pointerType !== "mouse") return;
+  const el = e.target.closest(SEL);
+  if (el && el !== tipFor) showTip(el); else if (!el && tipFor) hideTip();
+});
+document.addEventListener("click", e => { const el = e.target.closest(SEL); if (el) { el === tipFor && e.pointerType !== "mouse" ? hideTip() : showTip(el) } else hideTip() });
+document.addEventListener("focusin", e => { const el = e.target.closest(SEL); if (el && e.target === el) showTip(el) });
+document.addEventListener("focusout", hideTip);
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideTip() });
+addEventListener("scroll", hideTip, {passive: true});
+
+const VIEWS = {overview, disposition, holds, forecast, issues};
+function show(name, keepHash) {
+  hideTip();
+  const cur = VIEWS[name] ? name : "overview";
+  stage.innerHTML = `<div class="view">${VIEWS[cur]()}</div>`;
+  document.querySelectorAll(".dock button").forEach(b => b.dataset.view === cur ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (!keepHash) { try { history.replaceState(null, "", "#" + cur) } catch (_) {} scrollTo({top: 0}) }
+}
+document.querySelectorAll(".dock button").forEach(b => b.addEventListener("click", () => show(b.dataset.view)));
+addEventListener("hashchange", () => show(location.hash.slice(1), true));
+show(location.hash.slice(1), true);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+hold_id,title,series,record_ids,custodians,date_from,date_to,start,release
+LH-2025-001,Fictional vendor dispute,CON-AGR,,Custodian 03;Custodian 07,,,2025-03-01,
+LH-2024-002,Fictional audit request (released),,LFF-000181;LFF-000084;LFF-000123;LFF-000166;LFF-000286;LFF-000167;LFF-000252;LFF-000139;LFF-000146;LFF-000111;LFF-000152;LFF-000030;LFF-000012;LFF-000082;LFF-000283,,,,2024-01-15,2026-06-30
+LH-2026-003,Fictional employment matter,HR-PER,,,2015-01-01,2018-12-31,2026-01-15,
+LH-2026-004,Hold naming a retired series,OPS-OLD,,,,,2026-02-01,

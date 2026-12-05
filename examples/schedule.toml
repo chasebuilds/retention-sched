@@ -1,0 +1,114 @@
+# Synthetic retention schedule for a fictional organization. Not legal advice.
+[schedule]
+name = "Larkspur Fictional Freight Co. records schedule"
+cutoff = "calendar_year"        # exact | calendar_year | fiscal_year
+fiscal_year_end = "06-30"
+day_overflow = "clamp"          # clamp | roll
+events = ["termination", "contract_end", "superseded", "claim_closed", "campaign_end", "project_close"]
+
+[[series]]
+id = "FIN-AP"
+title = "Accounts payable invoices"
+retention = "7y after created"
+trigger_events = []
+disposition = "destroy"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+cutoff = "fiscal_year"
+
+[[series]]
+id = "FIN-GL"
+title = "General ledger"
+retention = "permanent"
+trigger_events = []
+disposition = "transfer"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "HR-PER"
+title = "Personnel files"
+retention = "6y after event:termination"
+trigger_events = ["termination"]
+disposition = "destroy"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "HR-APP"
+title = "Job applications, not hired"
+retention = "1y after created"
+trigger_events = []
+disposition = "destroy"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+cutoff = "exact"
+
+[[series]]
+id = "CON-AGR"
+title = "Contracts and agreements"
+retention = "7y after event:contract_end"
+trigger_events = ["contract_end"]
+disposition = "review"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "POL-DOC"
+title = "Policies and procedures"
+retention = "until superseded + 3y"
+trigger_events = ["superseded"]
+disposition = "transfer"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "IT-LOG"
+title = "System access logs"
+retention = "18m after created"
+trigger_events = []
+disposition = "destroy"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+cutoff = "exact"
+
+[[series]]
+id = "OPS-SHP"
+title = "Shipping manifests"
+retention = "3y after created"
+trigger_events = []
+disposition = "destroy"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "LEG-CLM"
+title = "Claims files"
+retention = "10y after event:claim_closed"
+trigger_events = ["claim_closed"]
+disposition = "review"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "MKT-CMP"
+title = "Marketing campaign assets"
+retention = "2y after event:campaign_end"
+trigger_events = ["campaign_end"]
+disposition = "destroy"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "PRJ-DOC"
+title = "Project records"
+retention = "5y after event:project_close"
+trigger_events = ["project_close"]
+disposition = "transfer"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "FAC-INS"
+title = "Facility inspections"
+retention = ""
+trigger_events = []
+disposition = "destroy"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
+
+[[series]]
+id = "SAF-INC"
+title = "Safety incident reports"
+retention = "5y after event:incident_closed"
+trigger_events = ["incident_closed"]
+disposition = "review"
+citation = "Example citation text supplied by the user (fictional, replace with your own)"
