@@ -244,6 +244,11 @@ CI runs ruff and pytest on Ubuntu and Windows with Python 3.11 and 3.14.
   replaced it.
 - The log's `logged_at` uses the machine clock; there is no trusted timestamp or signature.
 
+## Related projects
+
+- [vendor-risk](https://github.com/chasebuilds/vendor-risk): vendor security risk tracker
+- [access-review](https://github.com/chasebuilds/access-review): identity and access review for small organizations
+
 ## License
 
 MIT. See `LICENSE`.
